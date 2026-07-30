@@ -1,16 +1,35 @@
 {
-  "name": "Patrimônio — Controle Financeiro",
-  "short_name": "Patrimônio",
-  "description": "Controle financeiro pessoal com banco de dados em nuvem e painel administrativo.",
-  "start_url": "./index.html",
+  "id": "./",
+  "name": "IS Patrimônio",
+  "short_name": "IS Patrimônio",
+  "description": "Gestão e acompanhamento do patrimônio pessoal com integração ao Supabase.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0d0b08",
-  "theme_color": "#0d0b08",
+  "orientation": "any",
+  "background_color": "#02070b",
+  "theme_color": "#02070b",
   "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["finance", "productivity"],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon.svg",     "sizes": "any",     "type": "image/svg+xml" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

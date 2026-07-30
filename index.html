@@ -2,20 +2,27 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#02070b">
+<meta name="description" content="IS Patrimônio — gestão e acompanhamento do patrimônio pessoal.">
+<meta name="application-name" content="IS Patrimônio">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Patrimônio">
+<meta name="apple-mobile-web-app-title" content="IS Patrimônio">
+<meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.svg">
-<title>Patrimônio · Inteligência Financeira</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>IS Patrimônio · Inteligência Financeira</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
   --bg:#02070b;--surface:rgba(5,15,23,.88);--card:rgba(7,21,31,.82);--card-2:rgba(9,29,42,.92);
   --accent:#00bff3;--accent-bright:#68e5ff;--accent-soft:rgba(0,191,243,.11);--accent-border:rgba(0,191,243,.30);--accent-border-strong:rgba(0,191,243,.58);
   --text:#edfaff;--sub:#8fa8b6;--dim:#4f6774;--green:#35d07f;--green-soft:rgba(53,208,127,.14);
@@ -42,34 +49,82 @@
   --app-bg:linear-gradient(145deg,#090202 0%,#1b0504 54%,#080101 100%);
   --header-bg:rgba(15,3,3,.86);--shadow:0 18px 55px rgba(0,0,0,.44);--glow:0 0 30px rgba(239,45,34,.18);
 }
+html{width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body,#root{min-height:100%;background:var(--bg)}
-body{font-family:'Inter',sans-serif;color:var(--text);-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{font-family:'Inter',sans-serif;color:var(--text);width:100%;min-width:0;min-height:100dvh;overflow-x:clip;overscroll-behavior-x:none}
 *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none}
-input,textarea,select{-webkit-appearance:none;outline:none;user-select:text;font-family:inherit}
-button{-webkit-appearance:none;background:none;border:none;cursor:pointer;font:inherit}
+img,svg,canvas{max-width:100%}
+input,textarea,select{outline:none;user-select:text;font-family:inherit;max-width:100%}
+input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),textarea,select{-webkit-appearance:none;appearance:none}
+input[type="checkbox"],input[type="radio"]{-webkit-appearance:auto;appearance:auto}
+button{-webkit-appearance:none;appearance:none;background:none;border:none;cursor:pointer;font:inherit;max-width:100%;touch-action:manipulation}
 ::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:var(--accent-border);border-radius:10px}::-webkit-scrollbar-track{background:transparent}
 #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--app-bg);z-index:9999;gap:16px;transition:opacity .4s}
 .ld-title{font-family:'Rajdhani',sans-serif;color:var(--accent-bright);font-size:14px;font-weight:700;letter-spacing:.32em;text-shadow:0 0 18px var(--accent)}
 .ld-sub{font-family:'Inter',sans-serif;color:var(--dim);font-size:10px;letter-spacing:.2em;margin-top:4px}
-.app-shell{position:relative;isolation:isolate;background:var(--app-bg)}
+.app-shell{position:relative;isolation:isolate;background:var(--app-bg);width:100%;min-width:0;min-height:100dvh;overflow-x:clip}
 .glass{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 @media(min-width:760px){.desktop-frame{max-width:1180px!important;border-left:1px solid var(--border);border-right:1px solid var(--border);box-shadow:var(--shadow)}}
-@media(max-width:480px){button,input,select{min-height:44px}.mobile-hide{display:none!important}}
+@media(max-width:760px){
+  button,input,select,textarea{min-height:44px}
+  input,select,textarea{font-size:16px!important}
+  .mobile-hide{display:none!important}
+}
+.screen-min{min-height:100dvh!important}
+.app-header{padding-left:max(12px,var(--sal))!important;padding-right:max(12px,var(--sar))!important}
+.app-content{width:100%;min-width:0;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.bottom-nav{width:min(100%,1180px);left:50%!important;right:auto!important;transform:translateX(-50%);padding-left:max(4px,var(--sal));padding-right:max(4px,var(--sar))}
+.bottom-nav>button{flex:1;min-width:0!important;padding-left:6px!important;padding-right:6px!important}
+.brand,.brand-copy{min-width:0}
+.brand-title,.brand-tagline{white-space:nowrap}
+.theme-switcher{flex-shrink:0}
+.selectable{user-select:text;-webkit-user-select:text}
+@media(max-width:480px){
+  .app-header{gap:8px!important}
+  .brand:not(.brand-large){gap:8px!important}
+  .brand:not(.brand-large) .brand-logo{width:38px!important;height:38px!important}
+  .brand:not(.brand-large) .brand-title{font-size:13px!important;letter-spacing:.08em!important}
+  .brand:not(.brand-large) .brand-tagline{display:none!important}
+  .theme-switcher.compact{gap:2px!important;padding:3px!important}
+  .theme-switcher.compact button{min-width:32px!important;width:32px!important;height:34px!important;padding:0!important}
+  .login-panel{padding:20px 14px 28px!important}
+  .brand-large{flex-direction:column!important;gap:8px!important}
+  .brand-large .brand-logo{width:92px!important;height:92px!important}
+  .brand-large .brand-copy{text-align:center!important}
+  .brand-large .brand-title{font-size:19px!important;letter-spacing:.10em!important}
+  .brand-large .brand-tagline{font-size:9px!important}
+  .hero-total{font-size:clamp(24px,8vw,30px)!important;overflow-wrap:anywhere}
+  .stat-grid{grid-template-columns:1fr!important}
+  .dashboard-summary,.allocation-head,.admin-header,.total-row{gap:10px!important;flex-wrap:wrap!important}
+  .admin-header{align-items:flex-start!important}
+  .admin-email{max-width:calc(100vw - 135px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+  .asset-value-row{align-items:flex-start!important}
+  .money-input{width:44vw!important;max-width:150px!important;min-width:118px}
+  .category-edit-row{flex-wrap:wrap!important}
+  .category-edit-row input:not([type="color"]){min-width:120px}
+  .total-row span:last-child{font-size:16px!important;overflow-wrap:anywhere;text-align:right}
+}
+@media(max-width:340px){
+  .brand:not(.brand-large) .brand-title{font-size:12px!important}
+  .theme-switcher.compact button{min-width:30px!important;width:30px!important}
+  .bottom-nav>button{padding-left:2px!important;padding-right:2px!important}
+  .bottom-nav span{font-size:7px!important;letter-spacing:.08em!important}
+}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<script>document.documentElement.dataset.theme=localStorage.getItem('patrimonio-theme')||'dark';</script>
+<script>document.documentElement.dataset.theme=localStorage.getItem('is-patrimonio-theme')||localStorage.getItem('patrimonio-theme')||'dark';</script>
 <div id="loading">
-  <div class="ld-title">◆ &nbsp; PATRIMÔNIO &nbsp; ◆</div>
+  <div class="ld-title">◆ &nbsp; IS PATRIMÔNIO &nbsp; ◆</div>
   <div class="ld-sub">VERIFICANDO SESSÃO</div>
 </div>
 <div id="root"></div>
 
 <script src="config.js?v=20260627-2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/@babel/standalone@7.24.0/babel.min.js"></script>
 <script type="text/babel">
 const {useState,useEffect,useRef,useMemo,useCallback}=React;
@@ -116,16 +171,28 @@ const fB=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).for
 const fP=(v,d=2)=>v===null||v===undefined?'—':(v>=0?'+':'')+v.toFixed(d)+'%';
 const tIdx=d=>d.year*12+d.month;
 const MN=['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-const parseNum=s=>{
-  const v=parseFloat(String(s).trim().replace(/\./g,'').replace(',','.'));
-  return isNaN(v)?0:v;
+const parseNum=input=>{
+  let raw=String(input??'').trim().replace(/\s/g,'').replace(/R\$/gi,'');
+  if(!raw)return 0;
+  const comma=raw.lastIndexOf(','),dot=raw.lastIndexOf('.');
+  if(comma>=0&&dot>=0){
+    raw=comma>dot?raw.replace(/\./g,'').replace(',','.'):raw.replace(/,/g,'');
+  }else if(comma>=0){
+    raw=raw.replace(/\./g,'').replace(',','.');
+  }else if(dot>=0){
+    const parts=raw.split('.');
+    if(parts.length>2||(parts.length===2&&parts[1].length===3))raw=parts.join('');
+  }
+  raw=raw.replace(/[^0-9.-]/g,'');
+  const value=Number(raw);
+  return Number.isFinite(value)?value:0;
 };
 
 const enrich=months=>{
   const s=[...months].sort((a,b)=>tIdx(a)-tIdx(b));
   return s.map((m,i)=>({
     ...m,
-    evol:i>0?((m.total-s[i-1].total)/s[i-1].total)*100:null,
+    evol:i>0&&s[i-1].total!==0?((m.total-s[i-1].total)/s[i-1].total)*100:null,
     gain:i>0?m.total-s[i-1].total:null,
     gap:i>0?tIdx(m)-tIdx(s[i-1]):0,
     prevLabel:i>0?s[i-1].label:null,
@@ -140,7 +207,7 @@ const yearStats=data=>{
     const prevYear=data.filter(d=>d.year===y-1);
     const prevEnd=prevYear.length?prevYear[prevYear.length-1]:null;
     const growth=prevEnd?((last.total-prevEnd.total)/prevEnd.total)*100:
-      ((last.total-first.total)/first.total)*100;
+      (first.total!==0?((last.total-first.total)/first.total)*100:0);
     return{year:y,first,last,growth,months:yd.length,prevEnd};
   });
 };
@@ -205,7 +272,7 @@ const Toast=({msg,type})=>{
   const co=type==='error'?C.red:type==='ok'?C.grn:C.gold;
   const bg=type==='error'?C.redFt:type==='ok'?C.grnFt:C.goldFt;
   return(
-    <div style={{position:'fixed',bottom:'calc(var(--sab,20px) + 76px)',left:16,right:16,
+    <div role="status" aria-live="polite" style={{position:'fixed',bottom:'calc(var(--sab,0px) + 82px)',left:'max(16px,var(--sal))',right:'max(16px,var(--sar))',
       maxWidth:448,margin:'0 auto',background:bg,border:`1px solid ${co}`,
       borderRadius:8,padding:'10px 14px',fontFamily:FB,fontSize:13,color:co,
       textAlign:'center',zIndex:200,boxShadow:'0 4px 20px rgba(0,0,0,.4)'}}>
@@ -251,7 +318,7 @@ function HistChart({data,h=180,showYears=true}){
   const grids=[.25,.5,.75].map(f=>H-PY-f*(H-PY-8));
 
   return(
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={h} style={{display:'block',overflow:'visible'}}>
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={h} preserveAspectRatio="xMidYMid meet" style={{display:'block',overflow:'hidden'}}>
       <defs>
         <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="var(--accent)" stopOpacity=".22"/>
@@ -344,7 +411,7 @@ function AllocationBars({rows}){
 function Dashboard({data,assets,categories}){
   const cur=data[data.length-1];
   const first=data[0];
-  const totalGrowth=((cur.total-first.total)/first.total)*100;
+  const totalGrowth=first.total!==0?((cur.total-first.total)/first.total)*100:0;
   const totalGain=cur.total-first.total;
   const ys=yearStats(data);
   const withEvol=data.filter(d=>d.evol!==null);
@@ -359,7 +426,7 @@ function Dashboard({data,assets,categories}){
         <div style={{fontFamily:FC,fontSize:9,letterSpacing:'.25em',color:C.sub,marginBottom:6}}>
           PATRIMÔNIO TOTAL · {cur.label.toUpperCase()}
         </div>
-        <div style={{fontFamily:FC,fontSize:30,fontWeight:700,color:C.goldBr,lineHeight:1.1,letterSpacing:'-.01em'}}>
+        <div className="hero-total selectable" style={{fontFamily:FC,fontSize:30,fontWeight:700,color:C.goldBr,lineHeight:1.1,letterSpacing:'-.01em'}}>
           {fB(cur.total)}
         </div>
         <div style={{marginTop:8,display:'flex',justifyContent:'center',gap:8,flexWrap:'wrap',alignItems:'center'}}>
@@ -379,7 +446,7 @@ function Dashboard({data,assets,categories}){
 
       <div style={{background:C.surf,border:`0.5px solid ${C.goldBd}`,borderRadius:10,
         padding:'12px 14px',marginBottom:14}}>
-        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+        <div className="dashboard-summary" style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
           <div>
             <div style={{fontFamily:FC,fontSize:9,letterSpacing:'.15em',color:C.sub,marginBottom:4}}>
               DESDE {first.label.toUpperCase()}
@@ -478,7 +545,7 @@ function Dashboard({data,assets,categories}){
       <Sec ch={`Posições Atuais · ${cur.label}`}/>
       <div style={{display:'flex',flexDirection:'column',gap:7,marginBottom:8}}>
         {topAssets.map(([name,val])=>{
-          const pct=(val/cur.total)*100;
+          const pct=cur.total>0?(val/cur.total)*100:0;
           return(
             <div key={name}>
               <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',marginBottom:3}}>
@@ -512,7 +579,7 @@ function Timeline({data}){
       {years.map(y=>{
         const yd=data.filter(d=>d.year===y).reverse();
         const yFirst=yd[yd.length-1],yLast=yd[0];
-        const yGrowth=((yLast.total-yFirst.total)/yFirst.total)*100;
+        const yGrowth=yFirst.total!==0?((yLast.total-yFirst.total)/yFirst.total)*100:0;
         const isExpY=expYear===y;
         return(
           <div key={y} style={{marginBottom:12}}>
@@ -626,7 +693,7 @@ function Analysis({data,assets,categories}){
   },[data,period]);
 
   const first=filtered[0],last=filtered[filtered.length-1];
-  const totalG=filtered.length>1?((last.total-first.total)/first.total)*100:0;
+  const totalG=filtered.length>1&&first.total!==0?((last.total-first.total)/first.total)*100:0;
   const we=filtered.filter(d=>d.evol!==null);
   const avgG=we.length?we.reduce((s,d)=>s+d.evol,0)/we.length:0;
   const totalGain=last.total-first.total;
@@ -672,7 +739,7 @@ function Analysis({data,assets,categories}){
         })}
       </div>
 
-      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8,marginBottom:16}}>
+      <div className="stat-grid" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8,marginBottom:16}}>
         {[
           {l:'Crescimento Total',v:fP(totalG),co:totalG>=0?C.grn:C.red},
           {l:'Média Mensal',v:fP(avgG),co:avgG>=0?C.grn:C.red},
@@ -737,7 +804,7 @@ const FireIco=p=><Ico {...p} ch={<><path d="M12 22c4.4 0 8-3.1 8-7.5 0-3.7-2-6.5
 
 function ThemeSwitcher({theme,setTheme,compact=false}){
   const options=[{id:'dark',label:'Escuro',Ico:MoonIco},{id:'light',label:'Claro',Ico:SunIco},{id:'burn',label:'Burn',Ico:FireIco}];
-  return <div aria-label="Selecionar tema" style={{display:'flex',gap:5,padding:4,border:`1px solid ${C.bd}`,background:C.card,borderRadius:12,boxShadow:C.glow}}>
+  return <div className={`theme-switcher ${compact?'compact':''}`} aria-label="Selecionar tema" style={{display:'flex',gap:5,padding:4,border:`1px solid ${C.bd}`,background:C.card,borderRadius:12,boxShadow:C.glow}}>
     {options.map(o=>{const active=theme===o.id;return <button key={o.id} onClick={()=>setTheme(o.id)} title={`Tema ${o.label}`} aria-label={`Tema ${o.label}`}
       style={{display:'flex',alignItems:'center',justifyContent:'center',gap:6,minWidth:compact?38:82,height:36,padding:compact?'0 9px':'0 11px',
         borderRadius:9,background:active?C.goldFt:'transparent',border:`1px solid ${active?C.goldBd2:'transparent'}`,color:active?C.goldBr:C.sub}}>
@@ -749,20 +816,20 @@ function ThemeSwitcher({theme,setTheme,compact=false}){
 function NetworkBackground({theme}){
   const ref=useRef(null);
   useEffect(()=>{
-    const canvas=ref.current,ctx=canvas.getContext('2d');let raf=0,pts=[];
+    const canvas=ref.current,ctx=canvas.getContext('2d');let raf=0,pts=[],vw=0,vh=0;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const resize=()=>{const d=Math.min(window.devicePixelRatio||1,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(d,0,0,d,0,0);const count=Math.max(24,Math.min(70,Math.round(innerWidth/22)));pts=Array.from({length:count},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,r:Math.random()*1.6+.6}));};
-    const draw=()=>{ctx.clearRect(0,0,innerWidth,innerHeight);const cs=getComputedStyle(document.documentElement);const color=cs.getPropertyValue('--accent').trim()||'#00bff3';ctx.fillStyle=color;ctx.strokeStyle=color;
-      pts.forEach((p,i)=>{if(!reduced){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>innerWidth)p.vx*=-1;if(p.y<0||p.y>innerHeight)p.vy*=-1;}ctx.globalAlpha=.30;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();for(let j=i+1;j<pts.length;j++){const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);if(dist<145){ctx.globalAlpha=(1-dist/145)*.13;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}});ctx.globalAlpha=1;if(!reduced)raf=requestAnimationFrame(draw);};
-    resize();draw();addEventListener('resize',resize);return()=>{cancelAnimationFrame(raf);removeEventListener('resize',resize)};
+    const resize=()=>{vw=document.documentElement.clientWidth;vh=window.visualViewport?.height||window.innerHeight;const d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(vw*d));canvas.height=Math.max(1,Math.round(vh*d));canvas.style.width=vw+'px';canvas.style.height=vh+'px';ctx.setTransform(d,0,0,d,0,0);const count=Math.max(24,Math.min(70,Math.round(vw/22)));pts=Array.from({length:count},()=>({x:Math.random()*vw,y:Math.random()*vh,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,r:Math.random()*1.6+.6}));};
+    const draw=()=>{ctx.clearRect(0,0,vw,vh);const cs=getComputedStyle(document.documentElement);const color=cs.getPropertyValue('--accent').trim()||'#00bff3';ctx.fillStyle=color;ctx.strokeStyle=color;
+      pts.forEach((p,i)=>{if(!reduced){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>vw)p.vx*=-1;if(p.y<0||p.y>vh)p.vy*=-1;}ctx.globalAlpha=.30;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();for(let j=i+1;j<pts.length;j++){const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);if(dist<145){ctx.globalAlpha=(1-dist/145)*.13;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}});ctx.globalAlpha=1;if(!reduced)raf=requestAnimationFrame(draw);};
+    resize();draw();addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);return()=>{cancelAnimationFrame(raf);removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',resize)};
   },[theme]);
   return <><canvas ref={ref} aria-hidden="true" style={{position:'fixed',inset:0,zIndex:-3,pointerEvents:'none'}}/><div aria-hidden="true" style={{position:'fixed',inset:'-20%',zIndex:-4,pointerEvents:'none',background:`radial-gradient(circle at 75% 18%,${C.goldFt} 0,transparent 34%),radial-gradient(circle at 10% 80%,${C.goldFt} 0,transparent 31%)`,animation:'ambientMove 18s ease-in-out infinite alternate'}}/><style>{`@keyframes ambientMove{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}`}</style></>;
 }
 
 function Brand({large=false}){
-  return <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:large?14:10}}>
-    <img src="icon-512.png" alt="Logo Patrimônio" style={{width:large?112:44,height:large?112:44,objectFit:'contain',borderRadius:'50%',filter:'drop-shadow(0 0 18px var(--accent-border-strong))'}}/>
-    <div style={{textAlign:'left'}}><div style={{fontFamily:FC,fontSize:large?22:15,fontWeight:700,letterSpacing:'.14em',color:C.txt}}>PATRIMÔNIO</div><div style={{fontFamily:FB,fontSize:large?11:8,color:C.goldBr,letterSpacing:'.12em',marginTop:2}}>INTELIGÊNCIA FINANCEIRA</div></div>
+  return <div className={`brand ${large?'brand-large':''}`} style={{display:'flex',alignItems:'center',justifyContent:'center',gap:large?14:10}}>
+    <img className="brand-logo" src="assets/logo-is-patrimonio.png" alt="Logo IS Patrimônio" style={{width:large?112:44,height:large?112:44,objectFit:'contain',borderRadius:'50%',filter:'drop-shadow(0 0 18px var(--accent-border-strong))'}}/>
+    <div className="brand-copy" style={{textAlign:'left'}}><div className="brand-title" style={{fontFamily:FC,fontSize:large?22:15,fontWeight:700,letterSpacing:'.14em',color:C.txt}}>IS PATRIMÔNIO</div><div className="brand-tagline" style={{fontFamily:FB,fontSize:large?11:8,color:C.goldBr,letterSpacing:'.12em',marginTop:2}}>INTELIGÊNCIA FINANCEIRA</div></div>
   </div>;
 }
 
@@ -771,7 +838,7 @@ function LoginForm({onLogin,busy,error,theme,setTheme}){
   const [email,setEmail]=useState('');
   const [pw,setPw]=useState('');
   return(
-    <div style={{padding:'28px 18px 40px',width:'100%'}}>
+    <div className="login-panel" style={{padding:'28px 18px 40px',width:'100%'}}>
       <div style={{display:'flex',justifyContent:'center',marginBottom:22}}><ThemeSwitcher theme={theme} setTheme={setTheme}/></div>
       <div style={{textAlign:'center',marginBottom:26}}>
         <div style={{display:'flex',justifyContent:'center',marginBottom:16}}><Brand large/></div>
@@ -927,7 +994,7 @@ function AdminPatrimonio({data,assets,api,notify}){
       });
       setDraft(d);
     }
-  },[selId]);
+  },[selId,selected,assets]);
 
   const last=sorted[0];
   const nextMonth=last?(last.month===12?1:last.month+1):new Date().getMonth()+1;
@@ -950,7 +1017,7 @@ function AdminPatrimonio({data,assets,api,notify}){
     const valuesMap={};
     Object.entries(draft).forEach(([name,v])=>{
       const num=parseNum(v);
-      if(v!==''&&!isNaN(num))valuesMap[name]=num;
+      valuesMap[name]=num;
     });
 
     if(mode==='new'){
@@ -958,6 +1025,7 @@ function AdminPatrimonio({data,assets,api,notify}){
       if(res.ok){notify(`${nextLabel} salvo com sucesso.`,'ok');setMode('existing');setSelId(res.id);}
       else notify(res.error,'error');
     }else{
+      if(!selected){notify('Selecione um mês válido.','error');return;}
       const res=await api.saveSnapshotValues(selected.id,valuesMap);
       if(res.ok)notify(`${selected.label} atualizado.`,'ok');
       else notify(res.error,'error');
@@ -994,20 +1062,20 @@ function AdminPatrimonio({data,assets,api,notify}){
       <Sec ch="Valores por Ativo"/>
       <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:14}}>
         {assetList.map(a=>(
-          <div key={a.id} style={{display:'flex',alignItems:'center',gap:10}}>
+          <div key={a.id} className="asset-value-row" style={{display:'flex',alignItems:'center',gap:10}}>
             <span style={{fontFamily:FB,fontSize:13,color:C.txt,flex:1,minWidth:0,
               overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{a.name}</span>
-            <div style={{display:'flex',alignItems:'center',gap:4,width:150}}>
+            <div className="money-input" style={{display:'flex',alignItems:'center',gap:4,width:150}}>
               <span style={{fontFamily:FB,fontSize:12,color:C.sub}}>R$</span>
               <input value={draft[a.name]??''}
                 onChange={e=>setDraft(d=>({...d,[a.name]:e.target.value}))}
-                placeholder="0,00" style={{...inputSt,textAlign:'right'}}/>
+                placeholder="0,00" inputMode="decimal" style={{...inputSt,textAlign:'right'}}/>
             </div>
           </div>
         ))}
       </div>
 
-      <div style={{background:C.surf,border:`0.5px solid ${C.goldBd}`,borderRadius:8,
+      <div className="total-row" style={{background:C.surf,border:`0.5px solid ${C.goldBd}`,borderRadius:8,
         padding:'12px 14px',marginBottom:14,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
         <span style={{fontFamily:FC,fontSize:10,letterSpacing:'.15em',color:C.sub}}>TOTAL CALCULADO</span>
         <span style={{fontFamily:FC,fontSize:18,fontWeight:700,color:C.goldBr}}>{fB(total)}</span>
@@ -1034,9 +1102,10 @@ function AdminAportes({data,api,notify}){
       setAmount(selected.contribution!=null?String(selected.contribution).replace('.',','):'');
       setNote(selected.contributionNote||'');
     }
-  },[selId]);
+  },[selId,selected]);
 
   const save=async()=>{
+    if(!selected){notify('Nenhum mês disponível para registrar aporte.','error');return;}
     const val=parseNum(amount);
     const res=await api.saveContribution(selected.id,val,note);
     if(res.ok)notify(`Aporte de ${selected.label} salvo.`,'ok');
@@ -1062,7 +1131,7 @@ function AdminAportes({data,api,notify}){
 
       <label style={labelSt}>Valor aportado (R$)</label>
       <input value={amount} onChange={e=>setAmount(e.target.value)}
-        placeholder="0,00" style={{...inputSt,marginBottom:12}}/>
+        placeholder="0,00" inputMode="decimal" style={{...inputSt,marginBottom:12}}/>
 
       <label style={labelSt}>Observação (opcional)</label>
       <input value={note} onChange={e=>setNote(e.target.value)}
@@ -1087,10 +1156,20 @@ function AdminCategorias({categories,api,notify}){
   const [newTarget,setNewTarget]=useState('');
   const [newColor,setNewColor]=useState('#c9a84c');
 
-  const sumTargets=categories.reduce((s,c)=>s+(parseFloat(drafts[c.id]?.target)||0),0);
+  useEffect(()=>{
+    setDrafts(current=>{
+      const next={};
+      categories.forEach(c=>{
+        next[c.id]=current[c.id]||{target:String(c.target_percent),color:c.color,name:c.name};
+      });
+      return next;
+    });
+  },[categories]);
+
+  const sumTargets=categories.reduce((s,c)=>s+(parseFloat(drafts[c.id]?.target??c.target_percent)||0),0);
 
   const save=async(c)=>{
-    const d=drafts[c.id];
+    const d=drafts[c.id]||{target:String(c.target_percent),color:c.color,name:c.name};
     const res=await api.updateCategory(c.id,{
       name:d.name.trim()||c.name,
       target_percent:parseFloat(d.target)||0,
@@ -1137,7 +1216,7 @@ function AdminCategorias({categories,api,notify}){
                 style={{width:40,height:36,padding:2,border:`1px solid ${C.goldBd}`,
                   borderRadius:6,background:C.card2}}/>
             </div>
-            <div style={{display:'flex',gap:8,alignItems:'center'}}>
+            <div className="category-edit-row" style={{display:'flex',gap:8,alignItems:'center'}}>
               <span style={{fontFamily:FB,fontSize:12,color:C.sub,flexShrink:0}}>Meta:</span>
               <input value={drafts[c.id]?.target??String(c.target_percent)}
                 onChange={e=>setDrafts(d=>({...d,[c.id]:{...d[c.id],target:e.target.value}}))}
@@ -1161,7 +1240,7 @@ function AdminCategorias({categories,api,notify}){
         <input placeholder="Nome (ex: Previdência)" value={newName}
           onChange={e=>setNewName(e.target.value)} style={inputSt}/>
         <div style={{display:'flex',gap:8}}>
-          <input placeholder="Meta % (ex: 10)" value={newTarget}
+          <input placeholder="Meta % (ex: 10)" inputMode="decimal" value={newTarget}
             onChange={e=>setNewTarget(e.target.value)} style={{...inputSt,flex:1}}/>
           <input type="color" value={newColor} onChange={e=>setNewColor(e.target.value)}
             style={{width:44,height:36,padding:2,border:`1px solid ${C.goldBd}`,
@@ -1187,10 +1266,10 @@ function Admin({session,onLogout,data,assets,categories,api,notify}){
 
   return(
     <div style={{padding:'18px 16px 8px'}}>
-      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}}>
+      <div className="admin-header" style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}}>
         <div style={{display:'flex',alignItems:'center',gap:6}}>
           <UnlockIco sz={14} co={C.gold}/>
-          <span style={{fontFamily:FC,fontSize:11,letterSpacing:'.15em',color:C.goldBr}}>
+          <span className="admin-email selectable" style={{fontFamily:FC,fontSize:11,letterSpacing:'.15em',color:C.goldBr}}>
             {session.user?.email}
           </span>
         </div>
@@ -1232,7 +1311,7 @@ function BottomNav({view,setView,session}){
     {id:'admin',label:'ADMIN',Ico:session?UnlockIco:LockIco},
   ];
   return(
-    <div style={{position:'fixed',bottom:0,left:0,right:0,
+    <div className="bottom-nav" style={{position:'fixed',bottom:0,left:0,right:0,
       background:C.headerBg,borderTop:`1px solid ${C.goldBd}`,backdropFilter:'blur(18px)',WebkitBackdropFilter:'blur(18px)',
       display:'flex',justifyContent:'space-around',alignItems:'center',
       paddingBottom:'var(--sab,16px)',paddingTop:8,zIndex:100}}>
@@ -1257,8 +1336,8 @@ function BottomNav({view,setView,session}){
 /* ══ SETUP / ERROR / EMPTY SCREENS ══════════════════════════════════════ */
 function CenterScreen({title,children,Ico}){
   return(
-    <div style={{minHeight:'100vh',display:'flex',alignItems:'center',justifyContent:'center',
-      padding:24,background:C.appBg}}>
+    <div className="screen-min" style={{minHeight:'100dvh',display:'flex',alignItems:'center',justifyContent:'center',
+      padding:'max(24px,var(--sat)) max(16px,var(--sar)) max(24px,var(--sab)) max(16px,var(--sal))',background:C.appBg}}>
       <div style={{maxWidth:380,textAlign:'center'}}>
         {Ico&&<div style={{marginBottom:14}}><Ico sz={28} co={C.gold}/></div>}
         <div style={{fontFamily:FC,fontSize:14,letterSpacing:'.15em',color:C.goldBr,marginBottom:12}}>
@@ -1330,8 +1409,8 @@ function buildMonths(snapshots,assets,values,contributions){
 
 /* ══ APP ROOT ═══════════════════════════════════════════════════════════ */
 function App(){
-  const [theme,setTheme]=useState(()=>localStorage.getItem('patrimonio-theme')||'dark');
-  useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('patrimonio-theme',theme);},[theme]);
+  const [theme,setTheme]=useState(()=>localStorage.getItem('is-patrimonio-theme')||localStorage.getItem('patrimonio-theme')||'dark');
+  useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('is-patrimonio-theme',theme);},[theme]);
 
   // ── Auth state ──────────────────────────────────────────────────────
   // authChecked: false = ainda não sabemos se há sessão (aguardando Supabase)
@@ -1480,7 +1559,13 @@ function App(){
     }
   };
   const handleLogout=async()=>{
-    await sb.auth.signOut();
+    try{
+      const {error}=await sb.auth.signOut();
+      if(error)throw error;
+    }catch(err){
+      console.error('Falha no logout:',err);
+      notify('Não foi possível encerrar a sessão. Tente novamente.','error');
+    }
     // onAuthStateChange cuida de limpar os dados e a sessão
   };
 
@@ -1509,11 +1594,13 @@ function App(){
       }catch(err){return{ok:false,error:err.message};}
     },
     createSnapshot: async(year,month,label,valuesMap)=>{
+      let createdId=null;
       try{
         const{data:snap,error:e1}=await sb.from('snapshots')
           .insert({year,month,label,snapshot_date:new Date().toISOString().slice(0,10)})
           .select().single();
         if(e1)throw e1;
+        createdId=snap.id;
         const rows=Object.entries(valuesMap).map(([name,value])=>{
           const asset=assets.find(a=>a.name===name);
           return asset?{snapshot_id:snap.id,asset_id:asset.id,value}:null;
@@ -1524,7 +1611,10 @@ function App(){
           if(e2)throw e2;
         }
         return{ok:true,id:snap.id};
-      }catch(err){return{ok:false,error:err.message};}
+      }catch(err){
+        if(createdId)await sb.from('snapshots').delete().eq('id',createdId);
+        return{ok:false,error:err.message};
+      }
     },
     saveSnapshotValues: async(snapshotId,valuesMap)=>{
       try{
@@ -1598,7 +1688,7 @@ function App(){
   // Sessão inválida ou inexistente → tela de login, NENHUM dado financeiro
   if(!session){
     return(
-      <div className="app-shell" style={{minHeight:'100vh',display:'flex',alignItems:'center',justifyContent:'center',padding:'max(16px,var(--sat)) 16px max(16px,var(--sab))'}}>
+      <div className="app-shell screen-min" style={{minHeight:'100dvh',display:'flex',alignItems:'center',justifyContent:'center',padding:'max(16px,var(--sat)) max(16px,var(--sar)) max(16px,var(--sab)) max(16px,var(--sal))'}}>
         <NetworkBackground theme={theme}/>
         <div className="glass" style={{width:'100%',maxWidth:440,background:C.surf,border:`1px solid ${C.goldBd}`,borderRadius:22,boxShadow:C.shadow,overflow:'hidden'}}>
           <LoginForm onLogin={handleLogin} busy={authBusy} error={authError} theme={theme} setTheme={setTheme}/>
@@ -1611,7 +1701,7 @@ function App(){
   if(loadError)return <ErrorScreen msg={loadError} onRetry={fetchAll}/>;
 
   if(loading)return(
-    <div style={{minHeight:'100vh',display:'flex',alignItems:'center',justifyContent:'center',
+    <div className="screen-min" style={{minHeight:'100dvh',display:'flex',alignItems:'center',justifyContent:'center',
       background:C.appBg}}>
       <div style={{textAlign:'center'}}>
         <div style={{fontFamily:FC,fontSize:9,letterSpacing:'.25em',color:C.sub,marginBottom:8}}>
@@ -1623,21 +1713,21 @@ function App(){
   );
 
   if(data.length===0&&view!=='admin')return(
-    <div style={{background:C.appBg,minHeight:'100vh'}}>
+    <div className="screen-min" style={{background:C.appBg,minHeight:'100dvh'}}>
       <EmptyScreen/>
       <BottomNav view={view} setView={setView} session={session}/>
     </div>
   );
 
   return(
-    <div className="app-shell desktop-frame" style={{minHeight:'100vh',color:C.txt,fontFamily:FB,display:'flex',flexDirection:'column',margin:'0 auto'}}>
+    <div className="app-shell desktop-frame screen-min" style={{minHeight:'100dvh',color:C.txt,fontFamily:FB,display:'flex',flexDirection:'column',margin:'0 auto'}}>
       <NetworkBackground theme={theme}/>
-      <div className="glass" style={{position:'sticky',top:0,zIndex:50,background:C.headerBg,borderBottom:`1px solid ${C.goldBd}`,paddingTop:'calc(var(--sat,0px) + 8px)',paddingBottom:8,paddingLeft:14,paddingRight:14,display:'flex',alignItems:'center',justifyContent:'space-between',gap:12}}>
+      <div className="glass app-header" style={{position:'sticky',top:0,zIndex:50,background:C.headerBg,borderBottom:`1px solid ${C.goldBd}`,paddingTop:'calc(var(--sat,0px) + 8px)',paddingBottom:8,paddingLeft:14,paddingRight:14,display:'flex',alignItems:'center',justifyContent:'space-between',gap:12}}>
         <Brand/>
         <ThemeSwitcher theme={theme} setTheme={setTheme} compact={true}/>
       </div>
 
-      <div style={{flex:1,overflowY:'auto',paddingBottom:'calc(var(--sab,20px) + 64px)'}}>
+      <main className="app-content" style={{flex:1,overflowY:'auto',paddingBottom:'calc(var(--sab,0px) + 78px)'}}>
         {view==='dash'&&<Dashboard data={data} assets={assets} categories={categories}/>}
         {view==='hist'&&<Timeline data={data}/>}
         {view==='anal'&&<Analysis data={data} assets={assets} categories={categories}/>}
@@ -1645,7 +1735,7 @@ function App(){
           <Admin session={session} onLogout={handleLogout}
             data={data} assets={assets} categories={categories} api={api} notify={notify}/>
         )}
-      </div>
+      </main>
 
       <BottomNav view={view} setView={setView} session={session}/>
       <Toast msg={toast?.msg} type={toast?.type}/>
@@ -1667,7 +1757,7 @@ window.setTimeout(function(){
 
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    navigator.serviceWorker.register('./sw.js').then(reg=>reg.update()).catch(()=>{});
   });
 }
 </script>

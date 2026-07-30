@@ -1,38 +1,43 @@
-const CACHE = 'patrimonio-v6-fix-jsx';
+const CACHE = 'is-patrimonio-v7-20260729';
 
 const CORE = [
   './',
   './index.html',
+  './config.js',
   './manifest.json',
-  './icon.svg',
+  './assets/logo-is-patrimonio.png',
+  './favicon.ico',
+  './favicon-16.png',
+  './favicon-32.png',
+  './apple-touch-icon.png',
   './icon-192.png',
   './icon-512.png',
+  './icon-maskable-512.png',
 ];
 
 const CDN = [
-  'https://unpkg.com/react@18/umd/react.production.min.js',
-  'https://unpkg.com/react-dom@18/umd/react-dom.production.min.js',
+  'https://unpkg.com/react@18.3.1/umd/react.production.min.js',
+  'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js',
   'https://unpkg.com/@babel/standalone@7.24.0/babel.min.js',
-  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
-  'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap',
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js',
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap',
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then(cache => cache.addAll(CORE))
-      .then(() => caches.open(CACHE))
-      .then(cache => Promise.allSettled(CDN.map(url => cache.add(url))))
-  );
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(CORE);
+    await Promise.allSettled(CDN.map(url => cache.add(url)));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', event => {
@@ -40,16 +45,26 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(event.request.url);
 
-  // Supabase sempre em tempo real.
+  // Dados e autenticação do Supabase permanecem sempre em rede e não são armazenados pelo service worker.
   if (url.hostname.includes('supabase.co')) return;
 
-  // Nunca servir config.js antigo do cache.
+  // config.js: rede primeiro para receber alterações, cache somente como fallback offline.
   if (url.pathname.endsWith('/config.js')) {
-    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' })
+        .then(response => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then(cache => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request).then(r => r || caches.match('./config.js')))
+    );
     return;
   }
 
-  // HTML/navegação: rede primeiro, cache apenas como fallback offline.
+  // Navegação/HTML: rede primeiro, com fallback para o shell já instalado.
   if (event.request.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' })
@@ -65,11 +80,11 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Demais arquivos: cache primeiro com atualização em segundo plano.
+  // Arquivos estáticos: cache primeiro e atualização silenciosa em segundo plano.
   event.respondWith(
     caches.match(event.request).then(cached => {
       const network = fetch(event.request).then(response => {
-        if (response && response.ok) {
+        if (response && (response.ok || response.type === 'opaque')) {
           const copy = response.clone();
           caches.open(CACHE).then(cache => cache.put(event.request, copy));
         }
